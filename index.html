@@ -14,28 +14,30 @@
  a{color:inherit;text-decoration:none}
  /* animated background orbs */
  .orbs{position:fixed;inset:0;z-index:-2;overflow:hidden}
- .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:float 20s ease-in-out infinite alternate}
+ .orb{position:absolute;border-radius:50%;filter:blur(52px);opacity:.68;animation:float 13s ease-in-out infinite alternate}
  .o1{width:480px;height:480px;background:var(--violet);top:-140px;left:-100px}
  .o2{width:400px;height:400px;background:var(--cyan);top:240px;right:-120px;animation-delay:-6s}
  .o3{width:440px;height:440px;background:var(--pink);top:780px;left:25%;animation-delay:-11s}
  .o4{width:360px;height:360px;background:var(--blue);top:1500px;right:5%;animation-delay:-3s}
+ .o5{width:320px;height:320px;background:#8B5CF6;top:40px;left:38%;animation-delay:-8s}
+ .o6{width:300px;height:300px;background:#2EE6C6;top:60px;left:8%;animation-delay:-2s}
  @keyframes float{0%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,-40px) scale(1.12)}100%{transform:translate(-40px,50px) scale(.92)}}
  /* nav */
  nav{position:sticky;top:0;z-index:30;background:rgba(251,251,255,.72);backdrop-filter:blur(16px);border-bottom:1px solid rgba(109,90,230,.08)}
  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
  nav svg{height:30px;width:auto}
  .btn{display:inline-block;font-weight:600;font-size:15px;padding:12px 22px;border-radius:12px;transition:.2s;cursor:pointer;border:none}
- .grad{background:linear-gradient(100deg,#6D5AE6,#8B5CF6,#FF5FA2);background-size:220%;color:#fff;box-shadow:0 6px 20px rgba(109,90,230,.28)}
+ .grad{background:linear-gradient(100deg,#6D5AE6,#8B5CF6,#FF5FA2);background-size:220%;color:#fff;box-shadow:0 8px 30px rgba(109,90,230,.5)}
  .grad:hover{background-position:100%;transform:translateY(-2px);box-shadow:0 12px 32px rgba(255,95,162,.4)}
  .ghost{background:rgba(255,255,255,.7);color:#14161C;border:1.5px solid rgba(109,90,230,.25)}
  .ghost:hover{border-color:var(--violet);transform:translateY(-2px);box-shadow:0 8px 24px rgba(109,90,230,.15)}
  /* hero */
  .hero{padding:100px 0 80px;text-align:center}
  .pill{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);color:var(--grey);font-size:13px;font-weight:600;padding:8px 18px;border-radius:30px;margin-bottom:28px;box-shadow:0 4px 18px rgba(109,90,230,.1);border:1px solid rgba(255,255,255,.8)}
- .pill i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2s infinite}
+ .pill i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan);animation:pulse 1.6s infinite}
  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
  .hero h1{font-size:clamp(42px,8vw,78px);font-weight:800;letter-spacing:-2.5px;line-height:1.02}
- .hero h1 .g{background:linear-gradient(100deg,#6D5AE6,#FF5FA2,#2EE6C6,#6D5AE6);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+ .hero h1 .g{background:linear-gradient(100deg,#6D5AE6,#FF5FA2,#2EE6C6,#6D5AE6);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 26px rgba(139,92,246,.45));animation:shine 4s linear infinite}
  @keyframes shine{to{background-position:250%}}
  .hero p{font-size:clamp(17px,2.5vw,22px);color:var(--grey);max-width:640px;margin:26px auto 38px}
  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
@@ -50,7 +52,7 @@
  .c1:before{background:linear-gradient(90deg,#6D5AE6,#2EE6C6)}
  .c2:before{background:linear-gradient(90deg,#FF5FA2,#6D5AE6)}
  .c3:before{background:linear-gradient(90deg,#4D7CFF,#2EE6C6)}
- .card:hover{transform:translateY(-8px);box-shadow:0 26px 60px rgba(109,90,230,.2)}
+ .card:hover{transform:translateY(-8px);box-shadow:0 30px 72px rgba(109,90,230,.34)}
  .card .ic{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;margin-bottom:20px;color:#fff}
  .c1 .ic{background:linear-gradient(135deg,#6D5AE6,#2EE6C6)}
  .c2 .ic{background:linear-gradient(135deg,#FF5FA2,#6D5AE6)}
@@ -93,7 +95,7 @@
  @media(max-width:760px){.flag{grid-template-columns:1fr} .flag .txt{padding:38px} .why,.contact{padding:36px 22px}}
 </style></head>
 <body>
-<div class="orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div></div>
+<div class="orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div><div class="orb o5"></div><div class="orb o6"></div></div>
 
 <nav><div class="wrap"><a href="#top"><svg xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 428 120">
 <g transform="translate(10,10)"><rect x="0" y="0" width="100" height="100" rx="23.3" fill="#6D5AE6"/>
