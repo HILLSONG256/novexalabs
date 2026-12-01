@@ -1,75 +1,100 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Novexa Labs — Systems that run themselves</title>
-<meta name="description" content="Novexa Labs builds websites, tools and automations that keep working after we hand them over. Based in Kampala, Uganda.">
+<meta name="description" content="Novexa Labs builds websites, tools and automations that keep working after we hand them over. Kampala, Uganda.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%236D5AE6'/%3E%3Cpath d='M36 84 L36 34 L84 84 L84 34' fill='none' stroke='white' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='84' cy='34' r='9' fill='%232EE6C6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
- :root{--violet:#6D5AE6;--cyan:#2EE6C6;--ink:#14161C;--mist:#F3F4F7;--grey:#6B7079}
+ :root{--violet:#6D5AE6;--cyan:#2EE6C6;--pink:#FF5FA2;--blue:#4D7CFF;--ink:#0C0E14;--grey:#5a5f6b}
  *{box-sizing:border-box;margin:0;padding:0}
  html{scroll-behavior:smooth}
- body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased}
+ body{font-family:'Inter',system-ui,sans-serif;color:#14161C;background:#fbfbff;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
  a{color:inherit;text-decoration:none}
+ /* animated background orbs */
+ .orbs{position:fixed;inset:0;z-index:-2;overflow:hidden}
+ .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:float 20s ease-in-out infinite alternate}
+ .o1{width:480px;height:480px;background:var(--violet);top:-140px;left:-100px}
+ .o2{width:400px;height:400px;background:var(--cyan);top:240px;right:-120px;animation-delay:-6s}
+ .o3{width:440px;height:440px;background:var(--pink);top:780px;left:25%;animation-delay:-11s}
+ .o4{width:360px;height:360px;background:var(--blue);top:1500px;right:5%;animation-delay:-3s}
+ @keyframes float{0%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,-40px) scale(1.12)}100%{transform:translate(-40px,50px) scale(.92)}}
  /* nav */
- nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #EDEEF1}
- nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+ nav{position:sticky;top:0;z-index:30;background:rgba(251,251,255,.72);backdrop-filter:blur(16px);border-bottom:1px solid rgba(109,90,230,.08)}
+ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
  nav svg{height:30px;width:auto}
- .btn{display:inline-block;background:var(--ink);color:#fff;font-weight:500;font-size:15px;padding:11px 20px;border-radius:10px;transition:.15s}
- .btn:hover{transform:translateY(-1px);background:#2a2d36}
- .btn.v{background:var(--violet)} .btn.v:hover{background:#5c49d6}
- .btn.ghost{background:transparent;color:var(--ink);border:1px solid #D9DBE0} .btn.ghost:hover{background:var(--mist)}
+ .btn{display:inline-block;font-weight:600;font-size:15px;padding:12px 22px;border-radius:12px;transition:.2s;cursor:pointer;border:none}
+ .grad{background:linear-gradient(100deg,#6D5AE6,#8B5CF6,#FF5FA2);background-size:220%;color:#fff;box-shadow:0 6px 20px rgba(109,90,230,.28)}
+ .grad:hover{background-position:100%;transform:translateY(-2px);box-shadow:0 12px 32px rgba(255,95,162,.4)}
+ .ghost{background:rgba(255,255,255,.7);color:#14161C;border:1.5px solid rgba(109,90,230,.25)}
+ .ghost:hover{border-color:var(--violet);transform:translateY(-2px);box-shadow:0 8px 24px rgba(109,90,230,.15)}
  /* hero */
- .hero{padding:90px 0 70px;text-align:center}
- .pill{display:inline-flex;align-items:center;gap:8px;background:var(--mist);color:var(--grey);font-size:13px;font-weight:500;padding:7px 15px;border-radius:30px;margin-bottom:26px}
- .pill i{width:7px;height:7px;border-radius:50%;background:var(--cyan)}
- .hero h1{font-size:clamp(38px,7vw,68px);font-weight:700;letter-spacing:-2px;line-height:1.05}
- .hero h1 .g{color:var(--violet)}
- .hero p{font-size:clamp(17px,2.5vw,21px);color:var(--grey);max-width:620px;margin:22px auto 34px}
- .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+ .hero{padding:100px 0 80px;text-align:center}
+ .pill{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);color:var(--grey);font-size:13px;font-weight:600;padding:8px 18px;border-radius:30px;margin-bottom:28px;box-shadow:0 4px 18px rgba(109,90,230,.1);border:1px solid rgba(255,255,255,.8)}
+ .pill i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2s infinite}
+ @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+ .hero h1{font-size:clamp(42px,8vw,78px);font-weight:800;letter-spacing:-2.5px;line-height:1.02}
+ .hero h1 .g{background:linear-gradient(100deg,#6D5AE6,#FF5FA2,#2EE6C6,#6D5AE6);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+ @keyframes shine{to{background-position:250%}}
+ .hero p{font-size:clamp(17px,2.5vw,22px);color:var(--grey);max-width:640px;margin:26px auto 38px}
+ .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
  /* sections */
- section{padding:70px 0}
- .eyebrow{color:var(--violet);font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
- h2{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-1px;margin-bottom:14px}
- .lead{color:var(--grey);font-size:18px;max-width:560px}
- .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:44px}
- .card{background:#fff;border:1px solid #EAEBEE;border-radius:18px;padding:30px;transition:.18s}
- .card:hover{border-color:var(--violet);transform:translateY(-3px);box-shadow:0 12px 30px rgba(109,90,230,.09)}
- .card .ic{width:48px;height:48px;border-radius:12px;background:#EFEDFD;color:var(--violet);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;margin-bottom:18px}
- .card h3{font-size:20px;font-weight:600;margin-bottom:8px}
+ section{padding:80px 0;position:relative}
+ .eyebrow{font-weight:700;font-size:13px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px;background:linear-gradient(90deg,#6D5AE6,#FF5FA2);-webkit-background-clip:text;background-clip:text;color:transparent}
+ h2{font-size:clamp(30px,4.5vw,44px);font-weight:800;letter-spacing:-1.2px;margin-bottom:16px}
+ .lead{color:var(--grey);font-size:18px;max-width:580px}
+ .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px;margin-top:48px}
+ .card{background:rgba(255,255,255,.72);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);border-radius:22px;padding:34px;transition:.25s;position:relative;overflow:hidden;box-shadow:0 8px 30px rgba(80,70,160,.07)}
+ .card:before{content:"";position:absolute;top:0;left:0;right:0;height:5px}
+ .c1:before{background:linear-gradient(90deg,#6D5AE6,#2EE6C6)}
+ .c2:before{background:linear-gradient(90deg,#FF5FA2,#6D5AE6)}
+ .c3:before{background:linear-gradient(90deg,#4D7CFF,#2EE6C6)}
+ .card:hover{transform:translateY(-8px);box-shadow:0 26px 60px rgba(109,90,230,.2)}
+ .card .ic{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;margin-bottom:20px;color:#fff}
+ .c1 .ic{background:linear-gradient(135deg,#6D5AE6,#2EE6C6)}
+ .c2 .ic{background:linear-gradient(135deg,#FF5FA2,#6D5AE6)}
+ .c3 .ic{background:linear-gradient(135deg,#4D7CFF,#2EE6C6)}
+ .card h3{font-size:21px;font-weight:700;margin-bottom:9px}
  .card p{color:var(--grey);font-size:15px}
  /* flagship */
- .flag{background:var(--ink);border-radius:26px;overflow:hidden;color:#fff;display:grid;grid-template-columns:1.1fr 1fr}
- .flag .txt{padding:52px}
- .flag .tag{display:inline-block;background:rgba(46,230,198,.15);color:var(--cyan);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin-bottom:18px}
- .flag h3{font-size:32px;font-weight:700;letter-spacing:-1px;margin-bottom:14px}
+ .flag{border-radius:28px;overflow:hidden;color:#fff;display:grid;grid-template-columns:1.1fr 1fr;background:linear-gradient(135deg,#1a1536,#0C0E14);position:relative}
+ .flag:after{content:"";position:absolute;width:300px;height:300px;background:var(--cyan);filter:blur(100px);opacity:.25;top:-60px;right:-40px}
+ .flag .txt{padding:56px;position:relative;z-index:1}
+ .flag .tag{display:inline-block;background:rgba(46,230,198,.16);color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:20px;margin-bottom:20px}
+ .flag h3{font-size:36px;font-weight:800;letter-spacing:-1px;margin-bottom:16px}
  .flag p{color:#B6BAC4;font-size:16px;margin-bottom:12px}
- .flag .stats{display:flex;gap:28px;margin:24px 0 28px}
- .flag .stat b{display:block;font-size:28px;color:var(--cyan);font-weight:700}
- .flag .stat span{font-size:13px;color:#9096A1}
- .flag .vis{background:linear-gradient(135deg,#6D5AE6,#4a39b8);display:flex;align-items:center;justify-content:center;padding:40px}
- .flag .vis .screen{background:#0f1116;border-radius:14px;padding:22px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.35)}
- .flag .vis .row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #22252e;font-size:13px}
- .flag .vis .row:last-child{border:none}
- .flag .vis .w{color:#2EE6C6;font-weight:600} .flag .vis .l{color:#E24B4A;font-weight:600}
- .flag .vis .t{color:#fff} .flag .vis .s{color:#6b7280}
+ .flag .stats{display:flex;gap:30px;margin:26px 0 30px}
+ .flag .stat b{display:block;font-size:30px;font-weight:800;background:linear-gradient(100deg,#2EE6C6,#4D7CFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+ .flag .stat span{font-size:13px;color:#8d93a0}
+ .flag .vis{background:linear-gradient(140deg,#6D5AE6,#8B5CF6 55%,#FF5FA2);display:flex;align-items:center;justify-content:center;padding:44px;position:relative;z-index:1}
+ .flag .screen{background:#0a0c12;border-radius:16px;padding:24px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+ .flag .row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #1d212b;font-size:13px}
+ .flag .row:last-child{border:none}
+ .flag .w{color:#2EE6C6;font-weight:700} .flag .l{color:#FF5FA2;font-weight:700}
+ .flag .t{color:#fff} .flag .s{color:#6b7280}
  /* why */
- .why{background:var(--mist);border-radius:26px;padding:54px}
- .why .grid3{margin-top:34px}
- .why .card{background:#fff;border:none}
- /* contact */
- .contact{text-align:center}
- .contact h2{margin-bottom:10px}
- .contact p{color:var(--grey);font-size:18px;max-width:500px;margin:0 auto 30px}
+ .why{background:linear-gradient(135deg,rgba(109,90,230,.07),rgba(46,230,198,.07));border:1px solid rgba(109,90,230,.1);border-radius:28px;padding:58px}
+ .why .card{background:#fff}
+ /* contact band */
+ .contact{text-align:center;color:#fff;border-radius:28px;padding:70px 40px;background:linear-gradient(120deg,#6D5AE6,#8B5CF6 45%,#FF5FA2);background-size:200%;animation:shine 10s linear infinite;position:relative;overflow:hidden}
+ .contact .eyebrow{color:rgba(255,255,255,.85);-webkit-text-fill-color:rgba(255,255,255,.85)}
+ .contact h2{margin-bottom:12px}
+ .contact p{color:rgba(255,255,255,.9);font-size:18px;max-width:520px;margin:0 auto 32px}
+ .contact .btn.wht{background:#fff;color:#6D5AE6}
+ .contact .btn.wht:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+ .contact .btn.out{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+ .contact .btn.out:hover{background:rgba(255,255,255,.2)}
  /* footer */
- footer{background:var(--ink);color:#9096A1;padding:50px 0;margin-top:40px}
+ footer{background:var(--ink);color:#8d93a0;padding:54px 0;margin-top:70px}
  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
  footer svg{height:28px;width:auto}
- footer .meta{font-size:14px}
- @media(max-width:760px){.flag{grid-template-columns:1fr} .flag .txt{padding:36px} .why{padding:34px 22px}}
+ .meta{font-size:14px}
+ @media(max-width:760px){.flag{grid-template-columns:1fr} .flag .txt{padding:38px} .why,.contact{padding:36px 22px}}
 </style></head>
 <body>
+<div class="orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div></div>
+
 <nav><div class="wrap"><a href="#top"><svg xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 428 120">
 <g transform="translate(10,10)"><rect x="0" y="0" width="100" height="100" rx="23.3" fill="#6D5AE6"/>
 <path d="M30.0 72.0 L30.0 28.0 L70.0 72.0 L70.0 28.0" fill="none" stroke="#FFFFFF" stroke-width="10.0" stroke-linecap="round" stroke-linejoin="round"/>
@@ -84,13 +109,13 @@
 <path d="M448 -16C640 -16 723 74 762 150H766V0H934V728C934 937 778 1076 532 1076C282 1076 111 933 102 740H275C283 845 385 926 532 926C680 926 766 843 766 728V718C766 637 701 645 500 618C288 590 80 546 80 304C80 93 238 -16 448 -16ZM472 136C337 136 254 195 254 294C254 413 370 455 492 472C613 489 740 508 766 532V400C766 262 680 136 472 136Z" transform="translate(330.03,78) scale(0.02637,-0.02637)" fill="#6B7079"/>
 <path d="M628 -20C903 -20 1086 203 1086 528C1086 854 903 1076 628 1076C491 1076 366 1018 298 900H296V1490H126V0H292V160H294C370 38 491 -20 628 -20ZM602 133C406 133 282 289 282 528C282 767 406 924 602 924C785 924 914 787 914 528C914 269 785 133 602 133Z" transform="translate(357.48,78) scale(0.02637,-0.02637)" fill="#6B7079"/>
 <path d="M494 -24C724 -24 898 92 898 288C898 440 806 533 604 581L434 621C332 645 270 692 270 772C270 862 353 934 483 934C619 934 706 852 708 740H874C868 950 703 1080 483 1080C257 1080 100 952 100 772C100 618 202 518 398 472L568 432C662 410 727 364 727 284C727 190 636 122 490 122C342 122 256 190 244 316H76C90 86 268 -24 494 -24Z" transform="translate(387.51,78) scale(0.02637,-0.02637)" fill="#6B7079"/>
-</svg></a><a class="btn v" href="#contact">Start a project</a></div></nav>
+</svg></a><a class="btn grad" href="#contact">Start a project</a></div></nav>
 
 <header id="top" class="hero"><div class="wrap">
   <div class="pill"><i></i> Web · automation · systems</div>
   <h1>Systems that<br><span class="g">run themselves.</span></h1>
   <p>Novexa Labs builds websites, tools and automations that keep working long after we hand them over. Set it up once — it runs while you sleep.</p>
-  <div class="cta"><a class="btn v" href="#work">See our work</a><a class="btn ghost" href="#contact">Start a project</a></div>
+  <div class="cta"><a class="btn grad" href="#work">See our work</a><a class="btn ghost" href="#contact">Start a project</a></div>
 </div></header>
 
 <section id="services"><div class="wrap">
@@ -98,15 +123,15 @@
   <h2>Software that keeps working.</h2>
   <p class="lead">We don't hand you a site and vanish. We build machines that run on their own.</p>
   <div class="grid3">
-    <div class="card"><div class="ic">&#9636;</div><h3>Web &amp; product</h3><p>Fast, modern websites and web apps that look sharp, load quick, and work on every phone.</p></div>
-    <div class="card"><div class="ic">&#8635;</div><h3>Automation &amp; systems</h3><p>Robots that fetch, update and publish on their own — no manual busywork, ever. Set it and forget it.</p></div>
-    <div class="card"><div class="ic">&#9673;</div><h3>Design &amp; brand</h3><p>Clean identities and interfaces people trust the moment they land.</p></div>
+    <div class="card c1"><div class="ic">&#9636;</div><h3>Web &amp; product</h3><p>Fast, modern websites and web apps that look sharp, load quick, and work on every phone.</p></div>
+    <div class="card c2"><div class="ic">&#8635;</div><h3>Automation &amp; systems</h3><p>Robots that fetch, update and publish on their own — no manual busywork, ever. Set it and forget it.</p></div>
+    <div class="card c3"><div class="ic">&#9673;</div><h3>Design &amp; brand</h3><p>Clean identities and interfaces people trust the moment they land.</p></div>
   </div>
 </div></section>
 
 <section id="work"><div class="wrap">
   <div class="eyebrow">Flagship project</div>
-  <h2 style="margin-bottom:34px">Built to run on autopilot.</h2>
+  <h2 style="margin-bottom:36px">Built to run on autopilot.</h2>
   <div class="flag">
     <div class="txt">
       <span class="tag">Live · self-updating</span>
@@ -114,7 +139,7 @@
       <p>An honest football analytics engine. A Python robot predicts matches across 11 leagues, checks its own results against real scores, and refreshes the site three times a week — with zero human touch.</p>
       <p>No tipster hype. We show every miss as loudly as every hit.</p>
       <div class="stats"><div class="stat"><b>11</b><span>leagues</span></div><div class="stat"><b>3&#215;</b><span>weekly, auto</span></div><div class="stat"><b>0</b><span>manual updates</span></div></div>
-      <a class="btn v" href="https://cleansheetstats.tech" target="_blank" rel="noopener">View it live &#8599;</a>
+      <a class="btn grad" href="https://cleansheetstats.tech" target="_blank" rel="noopener">View it live &#8599;</a>
     </div>
     <div class="vis"><div class="screen">
       <div class="row"><span class="t">Man City v Burnley</span><span class="w">&#10003; 3-0</span></div>
@@ -129,23 +154,23 @@
 <section><div class="wrap"><div class="why">
   <div class="eyebrow">Why Novexa</div>
   <h2>Proof, not promises.</h2>
-  <p class="lead">Most developers sell you a one-time website. We build systems that keep earning their keep — and we back it with a live track record anyone can check.</p>
+  <p class="lead">Most developers sell you a one-time website. We build systems that keep earning their keep — backed by a live track record anyone can check.</p>
   <div class="grid3">
-    <div class="card"><h3>Hands-off by design</h3><p>Our builds update themselves. You run your business, not a dashboard.</p></div>
-    <div class="card"><h3>Honest by default</h3><p>We show the misses too. Trust is built on receipts, not marketing.</p></div>
-    <div class="card"><h3>Built in Uganda</h3><p>World-class systems, shipped from Kampala — for clients anywhere.</p></div>
+    <div class="card c1"><h3>Hands-off by design</h3><p>Our builds update themselves. You run your business, not a dashboard.</p></div>
+    <div class="card c2"><h3>Honest by default</h3><p>We show the misses too. Trust is built on receipts, not marketing.</p></div>
+    <div class="card c3"><h3>Built in Uganda</h3><p>World-class systems, shipped from Kampala — for clients anywhere.</p></div>
   </div>
 </div></div></section>
 
-<section id="contact" class="contact"><div class="wrap">
+<section><div class="wrap"><div id="contact" class="contact">
   <div class="eyebrow">Let's build</div>
   <h2>Got something that should run itself?</h2>
   <p>Tell us what you're building. We'll turn it into a system that works while you sleep.</p>
   <div class="cta">
-    <a class="btn v" href="mailto:xenovalabs2@gmail.com?subject=Project%20for%20Novexa%20Labs">Email us</a>
-    <a class="btn ghost" href="https://wa.me/256705603940" target="_blank" rel="noopener">WhatsApp &#8599;</a>
+    <a class="btn wht" href="mailto:xenovalabs2@gmail.com?subject=Project%20for%20Novexa%20Labs">Email us</a>
+    <a class="btn out" href="https://wa.me/256705603940" target="_blank" rel="noopener">WhatsApp &#8599;</a>
   </div>
-</div></section>
+</div></div></section>
 
 <footer><div class="wrap">
   <a href="#top"><svg xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 428 120">
